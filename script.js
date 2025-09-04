@@ -1,3 +1,23 @@
+// Toggle mobile menu
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+const navItems = document.querySelectorAll(".nav-links a");
+
+// Click hamburger → open/close menu
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+// Click on any nav link → toggle menu (only on mobile)
+navItems.forEach(item => {
+  item.addEventListener("click", () => {
+    if (window.innerWidth <= 768) {
+      navLinks.classList.toggle("active");
+    }
+  });
+});
+
+
 
   const track = document.querySelector(".slider-track");
   const prev = document.querySelector(".prev");
